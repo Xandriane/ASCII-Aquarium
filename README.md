@@ -5,7 +5,7 @@ A small Capture-The-Flag puzzle: Look at fish swim across your terminal, maybe s
 Find the right fish, put them in order, decode them and check your flag
 
 ## Clue
-| Follow those against the current, from the surface down
+> Follow those against the current, from the surface down
 
 ## Play
 Needs Python 3.10+. On Windows, first run `pip install windows-curses`.
