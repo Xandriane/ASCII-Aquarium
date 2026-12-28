@@ -94,3 +94,35 @@ def make_decoys(n):
             "dx": random.choice([-1, 1]),
         })
     return decoys
+
+def main(s):
+    curses.curs_set(0)
+    curses.start_color()
+    curses.init_pair(1, curses.COLOR_RED, curses.COLOR_BLACK)
+    curses.init_pair(2, curses.COLOR_BLUE, curses.COLOR_BLACK)
+    curses.init_pair(3, curses.COLOR_GREEN, curses.COLOR_BLACK)
+    curses.init_pair(4, curses.COLOR_YELLOW, curses.COLOR_BLACK)
+    s.timeout(150)
+
+    h, w = s.getmaxyx()
+    fish = []
+    for f in REAL + make_decoys(3):
+        fish.append({
+            **f,
+            "dx": f.get("dx", -1),
+            "x": random.randrange(max(1, w - 20)),
+            "y": random.randrange(2, max(3, h - 6)),
+        })
+
+    while True:
+        key = s.getch()
+        if key == ord("q"):
+            break
+        h, w = s.getmaxyx()
+        s.erase()
+        s.addstr(0, 0, HINT[:w - 1])
+
+        for f in fish: 
+            lines = make_art(f)
+            width = max(len(line) for line in lines)
+            f["x"] = (f["x"] + f["dx"]) % max(1, w - width)
