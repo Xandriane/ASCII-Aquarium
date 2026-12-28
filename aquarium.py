@@ -126,3 +126,13 @@ def main(s):
             lines = make_art(f)
             width = max(len(line) for line in lines)
             f["x"] = (f["x"] + f["dx"]) % max(1, w - width)
+            for i, line in enumerate(lines):
+                y = f["y"] + i
+                if 1 <= y < h - 1 and f["x"] + len(line) < w: 
+                    try:
+                        s.addstr(y, f["x"], line, curses.color_pair(f["color"]))
+                    except curses.error:
+                        pass
+        s.refresh()
+        
+curses.wrapper(main)
