@@ -70,18 +70,25 @@ REAL = [
 HINT = "Follow the numbered fish 1, 2, 3... in order. The giant one is last. q quits"
 
 def make_art(f):
-    text = " ".join(f["bits"]) if f["bits"] else ""
-    tail = f["tail"] or ""
+    left = f["dx"] < 0
+
     if f["size"] == "large":
+        b = f["bits"][0]
+        tail = f["tail"]
         return [
-            "   ____      ",
-            f" /{text}\\",
-            f"<  {tail:^3}  >",
-            " \\______/   ",
+            "  ________ ",
+            f" /{b}\\",
+            "<" + tail.center(9) + ">",
+            " \\________/",
         ]
-    if f.get("tail") is None and not f["bits"]:
-        return ["><>"]
-    return [f"<{text}>{tail}"]
+    text = " ".join(f["bits"])
+    if not text:
+        return ["<><" if left else "><>"]
+
+    tail = f["tail"]
+    if left:
+        return [f"<{text}>{tail}"]
+    return [f"{tail}<{text}>"]
 
 def make_decoys(n):
     decoys = []
@@ -134,5 +141,5 @@ def main(s):
                     except curses.error:
                         pass
         s.refresh()
-        
+
 curses.wrapper(main)
